@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Privacy Policy for Silivue, a privacy-first macOS system monitor.">
+  <title>Silivue Privacy Policy</title>
+  <style>
+    :root {
+      --ink: #eef4ff;
+      --muted: #9aa9c5;
+      --line: rgba(139, 166, 211, 0.2);
+      --surface: rgba(16, 24, 49, 0.78);
+      --surface-strong: #111a35;
+      --cyan: #1bdcf4;
+      --violet: #a668ff;
+      --green: #43e2a5;
+      --page: #070b17;
+      --max: 920px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 12%, rgba(27, 220, 244, 0.12), transparent 30rem),
+        radial-gradient(circle at 92% 72%, rgba(166, 104, 255, 0.12), transparent 34rem),
+        var(--page);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.72;
+      min-height: 100vh;
+    }
+
+    a { color: var(--cyan); text-underline-offset: 0.2em; }
+    a:hover { color: #8cf2ff; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+
+    .shell {
+      width: min(calc(100% - 40px), var(--max));
+      margin: 0 auto;
+      padding: 32px 0 88px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .pulse {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(27, 220, 244, 0.35);
+      border-radius: 50%;
+      color: var(--cyan);
+      background: rgba(27, 220, 244, 0.1);
+      font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+      font-size: 16px;
+      box-shadow: 0 0 32px rgba(27, 220, 244, 0.1);
+    }
+
+    .language-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+    .language-nav button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 13px;
+      color: var(--muted);
+      background: rgba(10, 16, 33, 0.72);
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .language-nav button[aria-selected="true"] {
+      color: #07121c;
+      border-color: var(--cyan);
+      background: var(--cyan);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(34px, 7vw, 68px);
+      border: 1px solid var(--line);
+      border-radius: 28px 28px 8px 8px;
+      background: linear-gradient(145deg, rgba(17, 26, 53, 0.96), rgba(9, 14, 30, 0.92));
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -85px;
+      top: -115px;
+      width: 310px;
+      height: 310px;
+      border: 1px solid rgba(27, 220, 244, 0.18);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 34px rgba(27, 220, 244, 0.025),
+        0 0 0 72px rgba(166, 104, 255, 0.025);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--green);
+      font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(42px, 8vw, 76px);
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+    }
+
+    .lede {
+      max-width: 680px;
+      margin: 24px 0 0;
+      color: #c3cee3;
+      font-size: clamp(18px, 2.6vw, 23px);
+      line-height: 1.55;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin: 1px 0 42px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px 8px 22px 22px;
+      background: var(--line);
+    }
+
+    .summary div { padding: 20px 22px; background: var(--surface-strong); }
+    .summary strong { display: block; margin-bottom: 4px; color: var(--cyan); font-size: 15px; }
+    .summary span { color: var(--muted); font-size: 14px; }
+
+    article { padding: 0 clamp(4px, 4vw, 36px); }
+
+    section {
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    section:first-child { border-top: 0; }
+
+    h2 {
+      margin: 0 0 15px;
+      font-size: clamp(23px, 3vw, 30px);
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+    }
+
+    h3 { margin: 24px 0 8px; font-size: 18px; }
+    p { margin: 0 0 16px; }
+    ul { margin: 12px 0 18px; padding-left: 1.3em; }
+    li { margin: 7px 0; }
+    .muted { color: var(--muted); }
+
+    .callout {
+      margin: 22px 0;
+      padding: 20px 22px;
+      border-left: 3px solid var(--cyan);
+      border-radius: 4px 14px 14px 4px;
+      background: rgba(27, 220, 244, 0.07);
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    [data-language-panel][hidden] { display: none; }
+
+    @media (max-width: 680px) {
+      body { font-size: 16px; }
+      .shell { width: min(calc(100% - 24px), var(--max)); padding-top: 18px; }
+      .topbar { align-items: flex-start; }
+      .summary { grid-template-columns: 1fr; }
+      .hero { border-radius: 20px 20px 7px 7px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    @media print {
+      :root { --ink: #111827; --muted: #4b5563; --line: #d7dde8; --page: #fff; }
+      body { background: #fff; }
+      .shell { width: 100%; padding: 0; }
+      .topbar, .summary { display: none; }
+      .hero { padding: 0 0 24px; border: 0; box-shadow: none; background: transparent; }
+      .hero::after { display: none; }
+      .eyebrow { color: #374151; }
+      .lede { color: #374151; }
+      article { padding: 0; }
+      a { color: #111827; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="pulse" aria-hidden="true">⌁</span> Silivue</div>
+      <nav class="language-nav" aria-label="Language">
+        <button type="button" data-language-button="en" aria-selected="true">English</button>
+        <button type="button" data-language-button="zh" aria-selected="false">简体中文</button>
+        <button type="button" data-language-button="ko" aria-selected="false">한국어</button>
+        <button type="button" data-language-button="de" aria-selected="false">Deutsch</button>
+      </nav>
+    </header>
+
+    <div data-language-panel="en">
+      <header class="hero">
+        <p class="eyebrow">Privacy policy · Effective September 13, 2026</p>
+        <h1>Your Mac’s data stays on your Mac.</h1>
+        <p class="lede">Silivue is designed to monitor system activity without creating an account, profiling you, or sending monitoring data to the developer.</p>
+      </header>
+
+      <div class="summary" aria-label="Privacy summary">
+        <div><strong>No account</strong><span>No registration or identity profile</span></div>
+        <div><strong>No tracking</strong><span>No ads or third-party analytics SDKs</span></div>
+        <div><strong>Local history</strong><span>Monitoring history remains on your Mac</span></div>
+      </div>
+
+      <article>
+        <section>
+          <h2>1. Scope</h2>
+          <p>This Privacy Policy explains how Silivue (“Silivue,” “the app,” “we,” or “us”) handles information when you use the Silivue macOS application.</p>
+          <div class="callout"><strong>Short version:</strong> Silivue does not send your system-monitoring data to us. The app reads system information and stores settings and history locally on your Mac.</div>
+        </section>
+
+        <section>
+          <h2>2. Information processed on your Mac</h2>
+          <p>To provide its features, Silivue may read and process the following information locally:</p>
+          <ul>
+            <li>CPU activity and total core count;</li>
+            <li>memory usage, pressure, compression, cache, and swap information;</li>
+            <li>network transfer rates, interface details, local network information, and the connected Wi-Fi network name when permission is granted;</li>
+            <li>disk capacity, usage, and available space;</li>
+            <li>battery charge, power source, and health information when available through public macOS interfaces; and</li>
+            <li>the macOS system thermal state.</li>
+          </ul>
+          <p>If you open Performance Replay, Silivue may also use the public bundle identifiers of currently running applications to classify broad workload context, such as an IDE, terminal, local AI runtime, or container environment. This classification is performed only on your Mac, is shown as context rather than an attribution of resource use, and does not include process names, command contents, file paths, account information, or network destinations.</p>
+          <p>This information is used to display current metrics and historical charts, create on-device health summaries and anomaly explanations, provide local workload context, and trigger optional local notifications inside Silivue. It is not transmitted to the developer.</p>
+        </section>
+
+        <section>
+          <h2>3. Local storage and retention</h2>
+          <p>Silivue stores preferences in macOS user defaults and stores monitoring samples in a local database within your Mac’s application-support storage. The app automatically removes monitoring samples older than 30 days when it starts.</p>
+          <p>You can use the History settings in Silivue to prune old history or clear all stored history. Removing the app may not automatically remove all application-support files; macOS users can also remove Silivue’s local support data manually.</p>
+          <p>If you choose Export CSV, Silivue writes the selected history to a location you choose through the macOS save panel. Silivue does not upload or otherwise receive exported files.</p>
+        </section>
+
+        <section>
+          <h2>4. Location permission and Wi-Fi names</h2>
+          <p>macOS restricts access to the connected Wi-Fi network name behind Location Services. Silivue may therefore request location authorization so it can display the current Wi-Fi network name.</p>
+          <p>Silivue does not request, use, store, or transmit your geographic coordinates. If you deny location permission, other monitoring features continue to work, but the Wi-Fi network name may be unavailable. You can change permission at any time in macOS System Settings.</p>
+        </section>
+
+        <section>
+          <h2>5. Data we collect</h2>
+          <p>Silivue does not collect personal information or system-monitoring data from the app. The current version does not include:</p>
+          <ul>
+            <li>developer-operated analytics or telemetry;</li>
+            <li>advertising SDKs or cross-app tracking;</li>
+            <li>accounts, cloud synchronization, or remote storage; or</li>
+            <li>in-app purchases or subscriptions.</li>
+          </ul>
+          <p>Apple may independently process App Store downloads, purchases, diagnostics, or analytics according to Apple’s own policies and your device settings. That processing is controlled by Apple, not Silivue.</p>
+        </section>
+
+        <section>
+          <h2>6. Sharing and sale</h2>
+          <p>Because Silivue does not receive your personal information or monitoring data, we do not sell, rent, or share that data with advertisers, data brokers, or other third parties.</p>
+        </section>
+
+        <section>
+          <h2>7. Security and your choices</h2>
+          <p>Silivue uses the macOS App Sandbox and stores its data locally. No security method can eliminate every risk, so you should also protect your Mac with appropriate account, password, disk-encryption, and operating-system security settings.</p>
+          <p>You can control Silivue by disabling individual monitors, changing the refresh interval, revoking location permission, clearing history, disabling launch at login, or uninstalling the app.</p>
+        </section>
+
+        <section>
+          <h2>8. Children’s privacy</h2>
+          <p>Silivue is a general-purpose system utility and is not directed to children. We do not knowingly collect personal information from children.</p>
+        </section>
+
+        <section>
+          <h2>9. International privacy rights</h2>
+          <p>Silivue does not maintain a developer-controlled database of user personal information. As a result, we generally have no remotely held personal data to access, correct, export, or delete. You remain in control of the information stored locally by the app on your Mac.</p>
+        </section>
+
+        <section>
+          <h2>10. Changes to this policy</h2>
+          <p>We may update this policy when Silivue’s features or legal obligations change. The effective date at the top of this page identifies the current version. Material changes will be reflected on this page and, when appropriate, in the app or its App Store listing.</p>
+        </section>
+
+        <section>
+          <h2>11. Contact</h2>
+          <p>For privacy questions or requests, email <a href="mailto:lidongqiang_java@163.com">lidongqiang_java@163.com</a> or open a support issue at <a href="https://github.com/derchLee/Silivue/issues" rel="noopener noreferrer">github.com/derchLee/Silivue/issues</a>.</p>
+        </section>
+      </article>
+    </div>
+
+    <div data-language-panel="zh" lang="zh-Hans" hidden>
+      <header class="hero">
+        <p class="eyebrow">隐私政策 · 生效日期：2026 年 9 月 13 日</p>
+        <h1>您的 Mac 数据始终留在您的 Mac 上。</h1>
+        <p class="lede">Silivue 在不创建账号、不建立用户画像、也不向开发者发送监控数据的前提下提供系统监控功能。</p>
+      </header>
+
+      <div class="summary" aria-label="隐私摘要">
+        <div><strong>无需账号</strong><span>无需注册，不建立身份资料</span></div>
+        <div><strong>不跟踪用户</strong><span>无广告和第三方统计 SDK</span></div>
+        <div><strong>历史数据仅存本机</strong><span>监控历史不会上传给开发者</span></div>
+      </div>
+
+      <article>
+        <section>
+          <h2>1. 适用范围</h2>
+          <p>本隐私政策说明 Silivue（以下简称“本应用”或“我们”）在您使用 Silivue macOS 应用时如何处理信息。</p>
+          <div class="callout"><strong>简要说明：</strong>Silivue 不会向我们发送您的系统监控数据。本应用在您的 Mac 上读取系统信息，并仅在本机保存设置和历史记录。</div>
+        </section>
+
+        <section>
+          <h2>2. 在 Mac 本机处理的信息</h2>
+          <p>为了提供功能，Silivue 可能在本机读取和处理：</p>
+          <ul>
+            <li>CPU 活动和总核心数；</li>
+            <li>内存用量、内存压力、压缩、缓存和交换空间信息；</li>
+            <li>网络传输速率、网络接口、本地网络信息，以及授权后读取的当前 Wi-Fi 名称；</li>
+            <li>磁盘容量、使用率和剩余空间；</li>
+            <li>通过 macOS 公开接口可用时的电池电量、电源和健康信息；</li>
+            <li>macOS 系统热状态。</li>
+          </ul>
+          <p>当您打开“Performance Replay”时，Silivue 还可能使用当前运行应用的公开 Bundle 标识，将工作负载归类为 IDE、终端、本地 AI 运行时或容器环境等宽泛上下文。此分类仅在您的 Mac 上进行，仅用于提供上下文而非归因资源占用；不会包含进程名称、命令内容、文件路径、账号信息或网络目标。</p>
+          <p>这些信息仅用于在 Silivue 中显示实时指标和历史图表、在设备本地生成健康摘要与异常解释、提供本地工作负载上下文，以及触发您主动启用的本地通知，不会传输给开发者。</p>
+        </section>
+
+        <section>
+          <h2>3. 本地存储与保留期限</h2>
+          <p>Silivue 使用 macOS 用户偏好设置保存配置，并在 Mac 的应用支持目录中使用本地数据库保存监控样本。应用启动时会自动删除 30 天以前的监控样本。</p>
+          <p>您可以在 Silivue 的“History”设置中清理旧数据或清除全部历史记录。删除应用本身不一定会自动移除所有应用支持文件，您也可以通过 macOS 手动删除 Silivue 的本地支持数据。</p>
+          <p>如果您选择导出 CSV，Silivue 只会将所选历史数据写入您通过 macOS 保存面板指定的位置。Silivue 不会上传或接收导出的文件。</p>
+        </section>
+
+        <section>
+          <h2>4. 定位权限与 Wi-Fi 名称</h2>
+          <p>macOS 将当前 Wi-Fi 网络名称的访问置于“定位服务”权限保护下，因此 Silivue 可能请求定位授权，以显示当前连接的 Wi-Fi 名称。</p>
+          <p>Silivue 不请求、不使用、不保存、也不传输您的地理坐标。拒绝定位权限后，其他监控功能仍可使用，但 Wi-Fi 名称可能无法显示。您可以随时在 macOS“系统设置”中修改该权限。</p>
+        </section>
+
+        <section>
+          <h2>5. 我们收集的数据</h2>
+          <p>Silivue 不通过应用收集个人信息或系统监控数据。当前版本不包含：</p>
+          <ul>
+            <li>开发者运营的分析或遥测服务；</li>
+            <li>广告 SDK 或跨应用跟踪；</li>
+            <li>账号、云同步或远程存储；</li>
+            <li>应用内购买或订阅。</li>
+          </ul>
+          <p>Apple 可能根据其自身政策和您的设备设置，独立处理 App Store 下载、购买、诊断或分析数据。此类处理由 Apple 控制，而非 Silivue。</p>
+        </section>
+
+        <section>
+          <h2>6. 分享与出售</h2>
+          <p>由于 Silivue 不会接收您的个人信息或监控数据，我们不会向广告商、数据经纪商或其他第三方出售、出租或分享这些数据。</p>
+        </section>
+
+        <section>
+          <h2>7. 安全与您的选择</h2>
+          <p>Silivue 使用 macOS App Sandbox 并在本地保存数据。任何安全措施都无法消除全部风险，建议您同时使用适当的账号、密码、磁盘加密和操作系统安全设置保护 Mac。</p>
+          <p>您可以关闭单项监控、调整刷新间隔、撤销定位权限、清除历史记录、关闭登录时启动或卸载应用。</p>
+        </section>
+
+        <section>
+          <h2>8. 儿童隐私</h2>
+          <p>Silivue 是通用系统工具，并非专门面向儿童。我们不会故意收集儿童的个人信息。</p>
+        </section>
+
+        <section>
+          <h2>9. 国际隐私权利</h2>
+          <p>Silivue 不维护由开发者控制的用户个人信息数据库，因此我们通常没有远程保存的个人数据可供访问、更正、导出或删除。您可以控制本应用在 Mac 本地保存的信息。</p>
+        </section>
+
+        <section>
+          <h2>10. 政策变更</h2>
+          <p>当 Silivue 功能或法律义务发生变化时，我们可能更新本政策。页面顶部的生效日期表示当前版本。重大变更将体现在本页面，并在适当情况下通过应用或 App Store 页面说明。</p>
+        </section>
+
+        <section>
+          <h2>11. 联系方式</h2>
+          <p>如有隐私问题或请求，请发送邮件至 <a href="mailto:lidongqiang_java@163.com">lidongqiang_java@163.com</a>，或访问 <a href="https://github.com/derchLee/Silivue/issues" rel="noopener noreferrer">github.com/derchLee/Silivue/issues</a> 提交支持请求。</p>
+        </section>
+      </article>
+    </div>
+
+    <div data-language-panel="ko" lang="ko" hidden>
+      <header class="hero">
+        <p class="eyebrow">개인정보 처리방침 · 시행일: 2026년 9월 13일</p>
+        <h1>Mac의 데이터는 Mac에만 남습니다.</h1>
+        <p class="lede">Silivue는 계정을 만들거나 사용자를 프로파일링하지 않으며, 시스템 모니터링 데이터를 개발자에게 전송하지 않습니다.</p>
+      </header>
+      <div class="summary" aria-label="개인정보 보호 요약">
+        <div><strong>계정 불필요</strong><span>가입이나 신원 프로필이 없습니다</span></div>
+        <div><strong>추적 없음</strong><span>광고 및 제3자 분석 SDK가 없습니다</span></div>
+        <div><strong>로컬 기록</strong><span>모니터링 기록은 Mac에만 저장됩니다</span></div>
+      </div>
+      <article>
+        <section>
+          <h2>1. 적용 범위</h2>
+          <p>본 개인정보 처리방침은 Silivue(이하 “Silivue”, “앱” 또는 “당사”)가 macOS용 Silivue 앱 사용 중 정보를 처리하는 방식을 설명합니다.</p>
+          <div class="callout"><strong>요약:</strong> Silivue는 시스템 모니터링 데이터를 당사에 전송하지 않습니다. 앱은 시스템 정보를 읽고 설정과 기록을 사용자의 Mac에 로컬로 저장합니다.</div>
+        </section>
+        <section>
+          <h2>2. Mac에서 처리되는 정보</h2>
+          <p>Silivue는 기능 제공을 위해 다음 정보를 기기에서 읽고 처리할 수 있습니다.</p>
+          <ul>
+            <li>CPU 활동 및 전체 코어 수</li>
+            <li>메모리 사용량, 압력, 압축, 캐시 및 스왑 정보</li>
+            <li>네트워크 전송 속도, 인터페이스 정보, 로컬 네트워크 정보 및 권한이 부여된 경우 연결된 Wi‑Fi 이름</li>
+            <li>디스크 용량, 사용량 및 여유 공간</li>
+            <li>macOS 공개 인터페이스에서 제공되는 배터리 충전량, 전원 및 상태 정보</li>
+            <li>macOS 시스템 발열 상태</li>
+          </ul>
+          <p>Performance Replay를 열면 Silivue는 실행 중인 앱의 공개 번들 식별자를 이용해 IDE, 터미널, 로컬 AI 런타임, 컨테이너 환경과 같은 넓은 범주의 작업 컨텍스트를 분류할 수 있습니다. 이 분류는 Mac에서만 수행되며 리소스 사용 원인으로 단정하지 않습니다. 프로세스 이름, 명령 내용, 파일 경로, 계정 정보 또는 네트워크 대상은 포함하지 않습니다.</p>
+          <p>이 정보는 현재 지표와 기록 차트 표시, 기기 내 상태 요약 및 이상 설명 생성, 로컬 작업 컨텍스트 제공, 사용자가 선택한 로컬 알림 전송에만 사용되며 개발자에게 전송되지 않습니다.</p>
+        </section>
+        <section>
+          <h2>3. 로컬 저장 및 보관</h2>
+          <p>Silivue는 macOS 사용자 기본 설정에 환경설정을 저장하고 Mac의 응용 프로그램 지원 저장소 내 로컬 데이터베이스에 모니터링 샘플을 보관합니다. 앱은 시작할 때 30일이 지난 모니터링 샘플을 자동으로 삭제합니다.</p>
+          <p>Silivue의 기록 설정에서 오래된 기록을 정리하거나 저장된 모든 기록을 삭제할 수 있습니다. 앱을 제거해도 모든 응용 프로그램 지원 파일이 자동으로 삭제되지 않을 수 있으며, 사용자가 Silivue의 로컬 지원 데이터를 직접 삭제할 수도 있습니다.</p>
+          <p>CSV 내보내기를 선택하면 Silivue는 macOS 저장 패널에서 사용자가 지정한 위치에 선택된 기록을 기록합니다. Silivue는 내보낸 파일을 업로드하거나 수신하지 않습니다.</p>
+        </section>
+        <section>
+          <h2>4. 위치 권한 및 Wi‑Fi 이름</h2>
+          <p>macOS는 연결된 Wi‑Fi 이름에 대한 접근을 위치 서비스 권한으로 제한합니다. 따라서 Silivue는 현재 Wi‑Fi 이름을 표시하기 위해 위치 권한을 요청할 수 있습니다.</p>
+          <p>Silivue는 사용자의 지리 좌표를 요청, 사용, 저장 또는 전송하지 않습니다. 위치 권한을 거부해도 다른 모니터링 기능은 계속 작동하지만 Wi‑Fi 이름은 표시되지 않을 수 있습니다. 권한은 macOS 시스템 설정에서 언제든지 변경할 수 있습니다.</p>
+        </section>
+        <section>
+          <h2>5. 당사가 수집하는 데이터</h2>
+          <p>Silivue는 앱에서 개인정보나 시스템 모니터링 데이터를 수집하지 않습니다. 현재 버전에는 다음 항목이 없습니다.</p>
+          <ul><li>개발자가 운영하는 분석 또는 원격 측정</li><li>광고 SDK 또는 앱 간 추적</li><li>계정, 클라우드 동기화 또는 원격 저장소</li><li>앱 내 구입 또는 구독</li></ul>
+          <p>Apple은 자체 정책과 사용자의 기기 설정에 따라 App Store 다운로드, 구입, 진단 또는 분석 정보를 별도로 처리할 수 있습니다. 이 처리는 Silivue가 아닌 Apple이 관리합니다.</p>
+        </section>
+        <section><h2>6. 공유 및 판매</h2><p>Silivue는 개인정보나 모니터링 데이터를 수신하지 않으므로 광고주, 데이터 중개업체 또는 기타 제3자에게 해당 데이터를 판매, 대여 또는 공유하지 않습니다.</p></section>
+        <section><h2>7. 보안 및 사용자의 선택</h2><p>Silivue는 macOS App Sandbox를 사용하고 데이터를 로컬에 저장합니다. 어떠한 보안 방식도 모든 위험을 제거할 수 없으므로 적절한 계정, 암호, 디스크 암호화 및 운영체제 보안 설정으로 Mac을 보호하시기 바랍니다.</p><p>개별 모니터 비활성화, 새로 고침 간격 변경, 위치 권한 철회, 기록 삭제, 로그인 시 실행 비활성화 또는 앱 제거를 통해 Silivue를 제어할 수 있습니다.</p></section>
+        <section><h2>8. 아동의 개인정보</h2><p>Silivue는 범용 시스템 유틸리티이며 아동을 대상으로 하지 않습니다. 당사는 아동의 개인정보를 의도적으로 수집하지 않습니다.</p></section>
+        <section><h2>9. 국제 개인정보 보호 권리</h2><p>Silivue는 개발자가 관리하는 사용자 개인정보 데이터베이스를 보유하지 않습니다. 따라서 당사가 원격으로 보유하며 열람, 정정, 내보내기 또는 삭제할 개인정보는 일반적으로 없습니다. 사용자는 앱이 Mac에 로컬로 저장한 정보를 직접 관리할 수 있습니다.</p></section>
+        <section><h2>10. 본 방침의 변경</h2><p>Silivue의 기능 또는 법적 의무가 변경되면 본 방침을 업데이트할 수 있습니다. 페이지 상단의 시행일은 현재 버전을 나타냅니다. 중요한 변경 사항은 이 페이지와 필요한 경우 앱 또는 App Store 목록에 반영됩니다.</p></section>
+        <section><h2>11. 문의</h2><p>개인정보 보호 관련 문의나 요청은 <a href="mailto:lidongqiang_java@163.com">lidongqiang_java@163.com</a>으로 보내 주시거나 다음 GitHub 페이지를 이용해 주세요: <a href="https://github.com/derchLee/Silivue/issues" rel="noopener noreferrer">github.com/derchLee/Silivue/issues</a>에서 지원 이슈를 등록해 주세요.</p></section>
+      </article>
+    </div>
+
+    <div data-language-panel="de" lang="de" hidden>
+      <header class="hero">
+        <p class="eyebrow">Datenschutzerklärung · Gültig ab 13. September 2026</p>
+        <h1>Die Daten Ihres Mac bleiben auf Ihrem Mac.</h1>
+        <p class="lede">Silivue überwacht die Systemaktivität ohne Konto, Profilbildung oder Übermittlung von Überwachungsdaten an den Entwickler.</p>
+      </header>
+      <div class="summary" aria-label="Datenschutzübersicht">
+        <div><strong>Kein Konto</strong><span>Keine Registrierung und kein Identitätsprofil</span></div>
+        <div><strong>Kein Tracking</strong><span>Keine Werbung oder Analyse-SDKs von Drittanbietern</span></div>
+        <div><strong>Lokaler Verlauf</strong><span>Der Überwachungsverlauf bleibt auf Ihrem Mac</span></div>
+      </div>
+      <article>
+        <section>
+          <h2>1. Geltungsbereich</h2>
+          <p>Diese Datenschutzerklärung erläutert, wie Silivue („Silivue“, „die App“, „wir“ oder „uns“) Informationen bei der Nutzung der macOS-App Silivue verarbeitet.</p>
+          <div class="callout"><strong>Kurzfassung:</strong> Silivue sendet Ihre Systemüberwachungsdaten nicht an uns. Die App liest Systeminformationen und speichert Einstellungen sowie Verlaufsdaten lokal auf Ihrem Mac.</div>
+        </section>
+        <section>
+          <h2>2. Auf Ihrem Mac verarbeitete Informationen</h2>
+          <p>Zur Bereitstellung der Funktionen kann Silivue folgende Informationen lokal lesen und verarbeiten:</p>
+          <ul>
+            <li>CPU-Aktivität und Gesamtzahl der Kerne</li>
+            <li>Speichernutzung, Speicherdruck, Komprimierung, Cache und Auslagerung</li>
+            <li>Netzwerkübertragungsraten, Schnittstellendetails, lokale Netzwerkinformationen und bei erteilter Berechtigung den Namen des verbundenen WLANs</li>
+            <li>Speicherkapazität, Belegung und verfügbarer Speicher</li>
+            <li>über öffentliche macOS-Schnittstellen verfügbare Informationen zu Batterieladung, Stromquelle und Batteriezustand</li>
+            <li>den thermischen Systemzustand von macOS</li>
+          </ul>
+          <p>Wenn Sie den Leistungsrückblick öffnen, kann Silivue öffentliche Bundle-Kennungen laufender Apps verwenden, um einen allgemeinen Arbeitskontext wie IDE, Terminal, lokale KI-Laufzeit oder Container-Umgebung zu bestimmen. Diese Einordnung erfolgt ausschließlich auf Ihrem Mac, dient nur als Kontext und stellt keine Zuordnung des Ressourcenverbrauchs dar. Prozessnamen, Befehlsinhalte, Dateipfade, Kontodaten und Netzwerkziele werden nicht einbezogen.</p>
+          <p>Diese Informationen werden nur verwendet, um aktuelle Messwerte und Verlaufsdiagramme anzuzeigen, lokale Zustandsübersichten und Erläuterungen zu Auffälligkeiten zu erstellen, lokalen Arbeitskontext bereitzustellen und optionale lokale Mitteilungen auszulösen. Sie werden nicht an den Entwickler übertragen.</p>
+        </section>
+        <section>
+          <h2>3. Lokale Speicherung und Aufbewahrung</h2>
+          <p>Silivue speichert Einstellungen in den macOS-Benutzervorgaben und Überwachungsmesswerte in einer lokalen Datenbank im Application-Support-Speicher Ihres Mac. Beim Start entfernt die App automatisch Messwerte, die älter als 30 Tage sind.</p>
+          <p>In den Verlaufseinstellungen können Sie alte Daten bereinigen oder den gesamten gespeicherten Verlauf löschen. Beim Entfernen der App werden möglicherweise nicht alle Application-Support-Dateien automatisch entfernt; Sie können die lokalen Support-Daten von Silivue auch manuell löschen.</p>
+          <p>Wenn Sie „CSV exportieren“ wählen, schreibt Silivue den ausgewählten Verlauf an einen von Ihnen im macOS-Sicherungsdialog gewählten Ort. Silivue lädt exportierte Dateien weder hoch noch empfängt die App diese Dateien.</p>
+        </section>
+        <section>
+          <h2>4. Standortberechtigung und WLAN-Namen</h2>
+          <p>macOS schützt den Zugriff auf den Namen des verbundenen WLANs durch die Ortungsdienste. Silivue kann daher eine Standortberechtigung anfordern, um den aktuellen WLAN-Namen anzuzeigen.</p>
+          <p>Silivue fordert Ihre geografischen Koordinaten weder an noch verwendet, speichert oder überträgt die App diese. Wenn Sie die Berechtigung ablehnen, funktionieren die übrigen Überwachungsfunktionen weiter; der WLAN-Name ist jedoch möglicherweise nicht verfügbar. Sie können die Berechtigung jederzeit in den macOS-Systemeinstellungen ändern.</p>
+        </section>
+        <section>
+          <h2>5. Von uns erhobene Daten</h2>
+          <p>Silivue erhebt über die App keine personenbezogenen Daten oder Systemüberwachungsdaten. Die aktuelle Version enthält keine:</p>
+          <ul><li>vom Entwickler betriebenen Analyse- oder Telemetriedienste</li><li>Werbe-SDKs oder appübergreifende Verfolgung</li><li>Konten, Cloud-Synchronisierung oder entfernte Speicherung</li><li>In-App-Käufe oder Abonnements</li></ul>
+          <p>Apple kann App-Store-Downloads, Käufe, Diagnose- oder Analysedaten nach eigenen Richtlinien und Ihren Geräteeinstellungen unabhängig verarbeiten. Diese Verarbeitung wird von Apple und nicht von Silivue kontrolliert.</p>
+        </section>
+        <section><h2>6. Weitergabe und Verkauf</h2><p>Da Silivue Ihre personenbezogenen Daten oder Überwachungsdaten nicht empfängt, verkaufen, vermieten oder teilen wir diese Daten nicht mit Werbetreibenden, Datenhändlern oder anderen Dritten.</p></section>
+        <section><h2>7. Sicherheit und Ihre Wahlmöglichkeiten</h2><p>Silivue verwendet die macOS App Sandbox und speichert Daten lokal. Keine Sicherheitsmethode kann jedes Risiko ausschließen. Schützen Sie Ihren Mac daher zusätzlich mit geeigneten Konto-, Passwort-, Festplattenverschlüsselungs- und Betriebssystemeinstellungen.</p><p>Sie können einzelne Monitore deaktivieren, das Aktualisierungsintervall ändern, die Standortberechtigung widerrufen, den Verlauf löschen, den Start bei Anmeldung deaktivieren oder die App deinstallieren.</p></section>
+        <section><h2>8. Datenschutz von Kindern</h2><p>Silivue ist ein allgemeines Systemwerkzeug und richtet sich nicht an Kinder. Wir erheben wissentlich keine personenbezogenen Daten von Kindern.</p></section>
+        <section><h2>9. Internationale Datenschutzrechte</h2><p>Silivue unterhält keine vom Entwickler kontrollierte Datenbank mit personenbezogenen Nutzerdaten. Daher verfügen wir im Allgemeinen über keine entfernt gespeicherten personenbezogenen Daten, die wir bereitstellen, berichtigen, exportieren oder löschen könnten. Sie behalten die Kontrolle über die lokal von der App auf Ihrem Mac gespeicherten Informationen.</p></section>
+        <section><h2>10. Änderungen dieser Erklärung</h2><p>Wir können diese Erklärung aktualisieren, wenn sich die Funktionen von Silivue oder rechtliche Pflichten ändern. Das Datum oben auf dieser Seite kennzeichnet die aktuelle Fassung. Wesentliche Änderungen werden auf dieser Seite und gegebenenfalls in der App oder im App-Store-Eintrag ausgewiesen.</p></section>
+        <section><h2>11. Kontakt</h2><p>Bei Datenschutzfragen oder -anfragen schreiben Sie bitte an <a href="mailto:lidongqiang_java@163.com">lidongqiang_java@163.com</a> oder erstellen Sie unter <a href="https://github.com/derchLee/Silivue/issues" rel="noopener noreferrer">github.com/derchLee/Silivue/issues</a> eine Supportanfrage.</p></section>
+      </article>
+    </div>
+
+    <footer>
+      <p>Silivue · Bundle ID: com.upupdays.silivue</p>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const buttons = document.querySelectorAll("[data-language-button]");
+      const panels = document.querySelectorAll("[data-language-panel]");
+
+      function showLanguage(language) {
+        panels.forEach((panel) => { panel.hidden = panel.dataset.languagePanel !== language; });
+        buttons.forEach((button) => {
+          button.setAttribute("aria-selected", String(button.dataset.languageButton === language));
+        });
+        document.documentElement.lang = language === "zh" ? "zh-Hans" : language;
+        localStorage.setItem("silivue-privacy-language", language);
+      }
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => showLanguage(button.dataset.languageButton));
+      });
+
+      const supported = ["en", "zh", "ko", "de"];
+      const saved = localStorage.getItem("silivue-privacy-language");
+      const requested = new URLSearchParams(window.location.search).get("lang");
+      const browserLanguage = navigator.language.toLowerCase();
+      const preferred = supported.includes(requested) ? requested
+        : supported.includes(saved) ? saved
+        : supported.find((language) => browserLanguage.startsWith(language)) || "en";
+      showLanguage(preferred);
+    })();
+  </script>
+</body>
+</html>

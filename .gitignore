@@ -32,6 +32,11 @@ Package.resolved
 # macOS metadata
 .DS_Store
 
+# Generated website deployment and screenshot download packages
+/Website/*.zip
+/Website/*.tar.gz
+/AppStoreAssets/AppStoreConnect/*.zip
+
 # Keep only bilingual README documents on GitHub
 *.md
 !README.md
