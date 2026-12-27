@@ -2,6 +2,8 @@
 
 [English](README_EN.md) · 简体中文
 
+[官网](https://silivue.upupdays.com/) · [App Store 下载](https://apps.apple.com/us/app/silivue/id6806790470?mt=12&l=zh-Hans)
+
 ![Silivue 图标](Design/Silivue-AppIcon-Source.png)
 
 Silivue 是一款原生、轻量、完全免费的 macOS 菜单栏系统监控工具。它可以实时查看 CPU、内存、网络、磁盘、电池和 macOS 系统热状态，并提供历史趋势与详细数据窗口。

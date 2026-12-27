@@ -1,0 +1,13 @@
+{
+  "seconds": 5,
+  "chapters": [
+    "overview",
+    "cpu",
+    "memory",
+    "network",
+    "disk",
+    "health",
+    "replay"
+  ],
+  "created": "2026-12-27T12:39:14.528Z"
+}

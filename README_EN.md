@@ -2,6 +2,8 @@
 
 English · [简体中文](README.md)
 
+[Website](https://silivue.upupdays.com/) · [Download on the App Store](https://apps.apple.com/us/app/silivue/id6806790470?mt=12&l=en-US)
+
 ![Silivue icon](Design/Silivue-AppIcon-Source.png)
 
 Silivue is a native, lightweight, and completely free macOS menu bar system monitor. It provides real-time CPU, memory, network, disk, battery, and macOS system thermal-state information, with historical charts and a detailed data window.
